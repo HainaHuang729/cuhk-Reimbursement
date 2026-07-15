@@ -11,6 +11,155 @@ const ACCEPTED_TYPES = new Set([
   "image/webp",
 ]);
 
+const OFFICIAL_FORMS = {
+  common: [
+    {
+      title: "研究生院资助申请表",
+      source: "Graduate School",
+      version: "实时版本",
+      access: "OnePass 登录",
+      tone: "login",
+      description: "进入 GS Platform 后依次选择 Application Forms → E. Others → CUHK Research Postgraduate Student Grants for Overseas Academic Activities。",
+      actions: [
+        ["登录 GS Platform", "https://www.gradsch.cuhk.edu.hk/pgstudent/"],
+      ],
+    },
+    {
+      title: "Notes for Applicants",
+      source: "Graduate School",
+      version: "2024 年 11 月",
+      access: "公开 PDF",
+      tone: "public",
+      description: "申请、获批及报销说明；列明 300 字报告、Part V、正本收据、付款记录和登机牌等要求。",
+      actions: [
+        ["打开申请人须知", "https://www.arch.cuhk.edu.hk/storage/documents/7a1b6be0-29d2-48d8-86c5-88a4772ca139.pdf"],
+      ],
+    },
+    {
+      title: "Approval Form · Part V",
+      source: "Graduate School",
+      version: "按批准个案生成",
+      access: "批准信随附",
+      tone: "issued",
+      description: "这不是公开空白表。获批后使用 Approval Letter 随附版本，完成 Part V 并签名，再加入打印包。",
+      uploadTarget: "approval-form",
+    },
+    {
+      title: "学生费用报销入口",
+      source: "Finance Office",
+      version: "实时版本",
+      access: "CUHK 登录",
+      tone: "login",
+      description: "财务处面向学生的 Expense Reimbursement / Payment 入口；正式提交路径以批准信和所属 Division 指示为准。",
+      actions: [
+        ["打开财务处入口", "https://www.fno.cuhk.edu.hk/student/expense-reimbursement-payment-to-student/"],
+      ],
+    },
+    {
+      title: "Non-local Travelling Expenses 申请表",
+      source: "Finance Office",
+      version: "2026 年 5 月",
+      access: "CUHK 登录 · PDF / Word",
+      tone: "login",
+      description: "非本地差旅财务资助 e-form 申请说明／表格。文件会转到 CUHK 登录；仅在 Division 或财务处明确要求时使用，并非所有研究生院资助个案都要填。",
+      actions: [
+        ["打开 PDF", "https://www.fno.cuhk.edu.hk/wp-content/uploads/stf/financial_guides/non-local_travelling/non-local_travelling_expenses_apply_form-e-form-submission.pdf"],
+        ["打开 Word", "https://www.fno.cuhk.edu.hk/wp-content/uploads/stf/financial_guides/non-local_travelling/non-local_travelling_expenses_apply_form-e-form-submission.docx"],
+        ["财务处表格页", "https://www.fno.cuhk.edu.hk/download-forms/payment-voucher/"],
+      ],
+    },
+  ],
+  statistics: {
+    label: "统计学系 / Department of Statistics and Data Science",
+    note: "系内 RPg Conference Grant 现行公开表格。指引要求先用尽研究生院资助，并在 Approval Letter 发出后 30 日内申请报销。",
+    forms: [
+      {
+        title: "RPg Conference Grant · Application Form",
+        source: "Department of Statistics and Data Science",
+        version: "2026 年 6 月",
+        access: "公开 PDF",
+        tone: "public",
+        description: "参加活动前提交的系内资助申请表。",
+        actions: [["打开申请表", "https://www.sta.cuhk.edu.hk/wp-content/uploads/2026/06/RPg_conf_application_20260605.pdf"]],
+      },
+      {
+        title: "RPg Conference Grant · Reimbursement Form",
+        source: "Department of Statistics and Data Science",
+        version: "2026 年 6 月",
+        access: "公开 PDF",
+        tone: "public",
+        description: "填写个人、会议、银行账户和报销项目后签名；与批准信、票据、登机牌及付款记录一并提交。",
+        actions: [["打开报销表", "https://www.sta.cuhk.edu.hk/wp-content/uploads/2026/06/RPg_Conf_Grant_Reimbursement-Form_2026.pdf"]],
+        uploadTarget: "extra-documents",
+      },
+      {
+        title: "RPg Conference Grant · Guidelines",
+        source: "Department of Statistics and Data Science",
+        version: "2025 年 11 月",
+        access: "公开 PDF",
+        tone: "public",
+        description: "现行额度、申请条件、报销期限和随附材料清单。",
+        actions: [
+          ["打开现行指引", "https://www.sta.cuhk.edu.hk/wp-content/uploads/2025/11/RPg_Conf_Grant_guideline_2025-Nov.pdf"],
+          ["查看系内官方页面", "https://www.sta.cuhk.edu.hk/programmes/post-awards-and-honours/"],
+        ],
+      },
+    ],
+  },
+  physics: {
+    label: "物理系 / Department of Physics",
+    note: "物理系公开列出报销指引、Appendix I 报销申请表和样例，但文件本身受密码保护；网页不会绕过系内权限。",
+    forms: [
+      {
+        title: "Appendix I · Request Form for Reimbursement",
+        source: "Department of Physics",
+        version: "系内现行版本",
+        access: "系内密码",
+        tone: "login",
+        description: "从物理系报销指引页取得 Excel 表格；如没有密码，请联系 physics@cuhk.edu.hk。填妥后可加入材料包。",
+        actions: [["前往物理系表格页", "https://wp.phy.cuhk.edu.hk/postgraduate-current-students/guidelines-of-reimbursement"]],
+        uploadTarget: "extra-documents",
+      },
+      {
+        title: "报销指引与填写样例",
+        source: "Department of Physics",
+        version: "系内现行版本",
+        access: "系内密码",
+        tone: "login",
+        description: "页面同时提供海外学术活动报销提示、采购与报销指引，以及 Appendix II 填写样例。",
+        actions: [["查看全部受限文件", "https://wp.phy.cuhk.edu.hk/postgraduate-current-students/guidelines-of-reimbursement"]],
+      },
+      {
+        title: "Faculty of Science · PG Welcome Guide",
+        source: "Faculty of Science",
+        version: "2025–26",
+        access: "公开 PDF",
+        tone: "public",
+        description: "第 9 页概述向导师／Division 核实、保存邀请或接收材料、正本收据、机票、酒店和登机牌等流程。",
+        actions: [["打开理学院指南", "https://www.sci.cuhk.edu.hk/wp-content/uploads/sci-pg-welcome-guide.pdf"]],
+      },
+    ],
+  },
+  history: {
+    label: "历史系 / Department of History",
+    note: "历史系下载区把研究生院海外学术活动资助表列为 GS Platform 表格；目前未公开单独的系内报销空白表。",
+    forms: [
+      {
+        title: "History Department · Download Area",
+        source: "Department of History",
+        version: "官方页面实时更新",
+        access: "公开入口",
+        tone: "public",
+        description: "可核对系内研究生常用表格；研究生院资助申请表仍需登录 GS Platform 下载。",
+        actions: [
+          ["打开历史系下载区", "https://www.history.cuhk.edu.hk/en/study/download-area/"],
+          ["登录 GS Platform", "https://www.gradsch.cuhk.edu.hk/pgstudent/"],
+        ],
+      },
+    ],
+  },
+};
+
 const materialDefinitions = [
   {
     id: "approval-form",
@@ -127,8 +276,8 @@ const materialDefinitions = [
   },
   {
     id: "extra-documents",
-    title: "Division 要求或其他补充材料",
-    help: "所属 Graduate Division、院系或项目经费要求的额外文件。",
+    title: "院系报销表／其他补充材料",
+    help: "已填妥的系内 Reimbursement Form，以及 Graduate Division、院系或项目经费要求的其他文件。",
     level: "optional",
     visible: () => true,
     required: () => false,
@@ -152,6 +301,7 @@ const defaultProfile = {
   claimTransport: true,
   claimTraining: false,
   claimOther: false,
+  formDepartment: "all",
 };
 
 const state = {
@@ -217,10 +367,30 @@ app.innerHTML = `
           </div>
         </section>
 
+        <section class="panel" id="forms-panel">
+          <div class="panel-head forms-panel-head">
+            <div>
+              <span class="step-tag">03</span>
+              <h2>CUHK 官方表格库</h2>
+              <p class="panel-subtitle">按来源和权限取得当前表格；填妥后再上传到材料包。官方链接核对于 2026-07-15。</p>
+            </div>
+            <div class="library-filter">
+              <label for="form-department">院系表格</label>
+              <select id="form-department">
+                <option value="all">显示全部院系</option>
+                <option value="statistics">统计学系</option>
+                <option value="physics">物理系</option>
+                <option value="history">历史系</option>
+              </select>
+            </div>
+          </div>
+          <div class="panel-body official-library" id="official-library"></div>
+        </section>
+
         <section class="panel" id="materials-panel">
           <div class="panel-head">
             <div>
-              <span class="step-tag">03</span>
+              <span class="step-tag">04</span>
               <h2>收集与排序材料</h2>
               <p class="panel-subtitle">支持 PDF、JPG、PNG、WebP；同一项目可以上传多个文件并调整顺序。</p>
             </div>
@@ -233,7 +403,7 @@ app.innerHTML = `
         <section class="panel preview-panel" id="preview-panel">
           <div class="panel-head">
             <div>
-              <span class="step-tag">04</span>
+              <span class="step-tag">05</span>
               <h2>打印预览</h2>
               <p class="panel-subtitle">已统一为 A4。打印时建议选择“双面关闭、适合页面”。</p>
             </div>
@@ -262,7 +432,7 @@ app.innerHTML = `
         </section>
         <section class="policy-card">
           <h3>规则版本提醒</h3>
-          <p>清单参考 CUHK Graduate School 公开说明。学院与项目经费可能增加材料；正式版本以 <a href="https://www.gs.cuhk.edu.hk/" target="_blank" rel="noreferrer">GS Platform</a> 和所属 Division 通知为准。</p>
+          <p>公开申请人须知版本为 2024 年 11 月；院系表格可能单独更新。提交前请再次检查 <a href="https://www.gradsch.cuhk.edu.hk/pgstudent/" target="_blank" rel="noopener noreferrer">GS Platform</a>、财务处和所属 Division 通知。</p>
         </section>
       </aside>
     </section>
@@ -280,12 +450,14 @@ app.innerHTML = `
 
 const profileForm = document.querySelector("#profile-form");
 const claimOptions = document.querySelector("#claim-options");
+const officialLibrary = document.querySelector("#official-library");
 const materialsList = document.querySelector("#materials-list");
 const generateButton = document.querySelector("#generate-button");
 const printButton = document.querySelector("#print-button");
 
 renderProfileForm();
 renderClaimOptions();
+renderOfficialForms();
 renderMaterials();
 updateSummary();
 bindStaticEvents();
@@ -376,6 +548,77 @@ function textField(key, label, value, placeholder, required = false, full = fals
       <label for="${key}">${label}${required ? ' <span class="required-dot">*</span>' : ""}</label>
       <input id="${key}" type="text" data-profile="${key}" value="${escapeHtml(value)}" placeholder="${placeholder}" />
     </div>
+  `;
+}
+
+function renderOfficialForms() {
+  const departmentKeys = state.profile.formDepartment === "all"
+    ? ["statistics", "physics", "history"]
+    : [state.profile.formDepartment];
+  document.querySelector("#form-department").value = state.profile.formDepartment;
+
+  officialLibrary.innerHTML = `
+    <section class="form-library-group">
+      <div class="library-group-head">
+        <div>
+          <span class="library-kicker">UNIVERSITY-WIDE</span>
+          <h3>研究生院与财务处</h3>
+        </div>
+        <p>公开文件直接打开；需要身份验证的表格保留官方登录入口。</p>
+      </div>
+      <div class="official-form-grid">${OFFICIAL_FORMS.common.map(officialFormCard).join("")}</div>
+    </section>
+    ${departmentKeys.map((key) => departmentFormGroup(OFFICIAL_FORMS[key])).join("")}
+    <div class="library-disclaimer">
+      <strong>为什么不把所有空白表复制到本站？</strong>
+      <span>GS 申请表会在登录后提供，Part V 会按批准个案随信发出；直接保留官方入口可以避免误用旧版本。院系未列出时，请以所属 Graduate Division 的最新通知为准。</span>
+    </div>
+  `;
+
+  officialLibrary.querySelectorAll("[data-upload-target]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const targetId = button.dataset.uploadTarget;
+      const target = document.querySelector(`#material-${targetId}`);
+      target?.scrollIntoView({ behavior: "smooth", block: "center" });
+      window.setTimeout(() => document.querySelector(`#upload-${targetId}`)?.click(), 450);
+    });
+  });
+}
+
+function departmentFormGroup(group) {
+  return `
+    <section class="form-library-group department-group">
+      <div class="library-group-head">
+        <div>
+          <span class="library-kicker">DEPARTMENT / DIVISION</span>
+          <h3>${escapeHtml(group.label)}</h3>
+        </div>
+        <p>${escapeHtml(group.note)}</p>
+      </div>
+      <div class="official-form-grid">${group.forms.map(officialFormCard).join("")}</div>
+    </section>
+  `;
+}
+
+function officialFormCard(form) {
+  const links = (form.actions || []).map(([label, href], index) => `
+    <a class="form-action ${index === 0 ? "primary" : ""}" href="${href}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)} <span aria-hidden="true">↗</span></a>
+  `).join("");
+  const upload = form.uploadTarget
+    ? `<button class="form-action upload" type="button" data-upload-target="${form.uploadTarget}">上传已填版本</button>`
+    : "";
+
+  return `
+    <article class="official-form-card">
+      <div class="form-card-topline">
+        <span class="access-badge ${form.tone}">${escapeHtml(form.access)}</span>
+        <span class="form-version">${escapeHtml(form.version)}</span>
+      </div>
+      <h4>${escapeHtml(form.title)}</h4>
+      <span class="form-source">${escapeHtml(form.source)}</span>
+      <p>${escapeHtml(form.description)}</p>
+      <div class="form-actions">${links}${upload}</div>
+    </article>
   `;
 }
 
@@ -592,6 +835,11 @@ function updateSummary() {
 function bindStaticEvents() {
   generateButton.addEventListener("click", generatePdf);
   printButton.addEventListener("click", openPrintWindow);
+  document.querySelector("#form-department").addEventListener("change", (event) => {
+    state.profile.formDepartment = event.currentTarget.value;
+    saveProfile();
+    renderOfficialForms();
+  });
 }
 
 async function loadDemoData() {
@@ -604,6 +852,7 @@ async function loadDemoData() {
     eventLocation: "Singapore",
     startDate: "2026-06-10",
     endDate: "2026-06-13",
+    formDepartment: "statistics",
   };
   state.reportText = "本次学术会议围绕负责任研究、数据管理与跨学科合作展开。我在会议期间汇报了正在进行的博士研究，并与来自不同大学的研究人员讨论研究设计、数据质量、可重复性以及后续合作机会。通过主旨演讲、专题分组和海报交流，我进一步理解了当前领域的主要研究方向，也收到了关于样本设计、方法验证和结果表达的具体建议。".repeat(4);
 
@@ -645,6 +894,7 @@ async function loadDemoData() {
   saveProfile();
   renderProfileForm();
   renderClaimOptions();
+  renderOfficialForms();
   renderMaterials();
   updateSummary();
   document.body.dataset.demoLoaded = "true";

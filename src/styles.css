@@ -295,6 +295,170 @@ input:focus, select:focus, textarea:focus {
 .check-card strong { display: block; font-size: 13px; }
 .check-card span { color: var(--muted); font-size: 12px; line-height: 1.45; }
 
+.forms-panel-head { align-items: end; }
+
+.library-filter {
+  width: min(250px, 100%);
+  display: grid;
+  gap: 7px;
+}
+
+.library-filter label {
+  color: #47544e;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: .04em;
+}
+
+.library-filter select { min-height: 42px; }
+
+.official-library { display: grid; gap: 28px; }
+
+.form-library-group {
+  display: grid;
+  gap: 14px;
+}
+
+.department-group {
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+
+.library-group-head {
+  display: grid;
+  grid-template-columns: minmax(220px, .72fr) minmax(280px, 1.28fr);
+  gap: 24px;
+  align-items: end;
+}
+
+.library-group-head h3 {
+  margin: 5px 0 0;
+  font-size: 18px;
+  letter-spacing: -.025em;
+}
+
+.library-group-head p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.library-kicker {
+  color: var(--forest);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .14em;
+}
+
+.official-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.official-form-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 244px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: #fff;
+}
+
+.form-card-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.access-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: .04em;
+}
+
+.access-badge.public { color: #17673d; background: #e1f3e7; }
+.access-badge.login { color: #544786; background: #ece9f8; }
+.access-badge.issued { color: #8f3b32; background: #f9e7e3; }
+.access-badge.conditional { color: #785719; background: #fbf0cb; }
+
+.form-version {
+  color: #7a8580;
+  font-size: 9px;
+  font-weight: 750;
+}
+
+.official-form-card h4 {
+  margin: 15px 0 4px;
+  font-size: 15px;
+  line-height: 1.35;
+  letter-spacing: -.015em;
+}
+
+.form-source {
+  color: var(--forest);
+  font-size: 9px;
+  font-weight: 850;
+  line-height: 1.4;
+}
+
+.official-form-card p {
+  margin: 12px 0 16px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.65;
+}
+
+.form-actions {
+  margin-top: auto;
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.form-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid #d8ddd7;
+  border-radius: 9px;
+  color: var(--forest);
+  background: #f7f8f4;
+  font-size: 10px;
+  font-weight: 850;
+  text-decoration: none;
+}
+
+.form-action:hover { border-color: #aebeb6; background: #eef2eb; }
+.form-action.primary { border-color: var(--forest); color: #fff; background: var(--forest); }
+.form-action.primary:hover { background: var(--forest-deep); }
+.form-action.upload { border-color: #c4d56a; color: var(--forest-deep); background: var(--lime); }
+
+.library-disclaimer {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 22px;
+  padding: 15px 17px;
+  border-radius: 13px;
+  color: #53605a;
+  background: #eef2eb;
+  font-size: 10px;
+  line-height: 1.65;
+}
+
+.library-disclaimer strong { color: var(--ink); }
+
 .materials-list { display: grid; gap: 12px; }
 
 .material-card {
@@ -618,8 +782,11 @@ input:focus, select:focus, textarea:focus {
   .privacy-pill { font-size: 0; padding: 10px; }
   .hero { padding-top: 42px; }
   h1 { font-size: 45px; }
-  .form-grid, .check-grid { grid-template-columns: 1fr; }
+  .form-grid, .check-grid, .official-form-grid, .library-group-head, .library-disclaimer { grid-template-columns: 1fr; }
   .panel-head, .panel-body { padding-left: 18px; padding-right: 18px; }
+  .forms-panel-head { align-items: stretch; flex-direction: column; }
+  .library-filter { width: 100%; }
+  .official-form-card { min-height: 0; }
   .material-main { grid-template-columns: 36px minmax(0, 1fr); }
   .material-main .upload-button { grid-column: 2; justify-self: start; }
   .file-list, .report-composer { margin-left: 66px; }

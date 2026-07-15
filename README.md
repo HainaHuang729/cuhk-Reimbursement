@@ -26,6 +26,8 @@ npm run preview
 
 - PDF、JPG/JPEG、PNG、WebP
 - 条件式材料清单与查缺
+- CUHK 官方表格库，区分公开下载、OnePass 登录及批准后随信发出的表格
+- 研究生院、财务处，以及统计学系、物理系、历史系的官方入口
 - 直接撰写并排版 300 字活动报告
 - 合并、A4 归一化、页码、材料目录、下载及打印
 
@@ -34,3 +36,13 @@ npm run preview
 ## 政策边界
 
 内置清单参考 CUHK Graduate School 的 `Research Postgraduate Student Grants for Overseas Academic Activities` 公开说明。Graduate Division、院系和项目经费可能有额外要求，正式提交前应以 GS Platform 和所属 Division 的最新通知为准。
+
+表格链接最后核对日期为 2026-07-15：
+
+- Graduate School 申请表：登录 GS Platform 后进入 `Application Forms → E. Others`
+- `Approval Form · Part V`：随个人 Approval Letter 发出，不提供通用空白表
+- Statistics and Data Science：收录 2026 年 6 月申请表、报销表及 2025 年 11 月指引
+- Physics：系网页公开列出报销申请表、指引和样例，但文件需要系内密码
+- Finance Office：非本地差旅表格提供 PDF/Word 入口，文件会转到 CUHK 登录
+
+本站保留官方链接而不复制受控表格，避免使用过期版本。Word/Excel 表格填妥后，请导出为 PDF 再加入打印包。

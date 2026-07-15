@@ -26,6 +26,23 @@ try {
   if (title !== "CUHK 报销材料装订器") throw new Error(`Unexpected title: ${title}`);
   if (await page.locator("#progress-percent").textContent() !== "100%") throw new Error("Demo pack is not complete");
 
+  const gsPlatformLink = page.locator('a[href="https://www.gradsch.cuhk.edu.hk/pgstudent/"]');
+  if (await gsPlatformLink.count() < 1) throw new Error("Graduate School Platform link is missing");
+  const statsReimbursementLink = page.locator('a[href*="RPg_Conf_Grant_Reimbursement-Form_2026.pdf"]');
+  if (await statsReimbursementLink.count() !== 1) throw new Error("Statistics reimbursement form is missing");
+  if (!(await page.getByText("2026 年 6 月", { exact: true }).count())) throw new Error("Statistics form version is missing");
+
+  await page.addStyleTag({ content: ".topbar { position: absolute !important; }" });
+  await page.locator("#forms-panel").screenshot({ path: path.join(outputDir, "00-official-form-library.png") });
+  await page.locator("#form-department").selectOption("physics");
+  if (!(await page.getByText("Appendix I · Request Form for Reimbursement", { exact: true }).count())) {
+    throw new Error("Physics reimbursement form entry did not appear");
+  }
+  if (await page.getByText("RPg Conference Grant · Reimbursement Form", { exact: true }).count()) {
+    throw new Error("Department filter did not hide Statistics forms");
+  }
+  await page.locator("#form-department").selectOption("statistics");
+
   await page.screenshot({ path: path.join(outputDir, "01-complete-form.png"), fullPage: true });
 
   const transport = page.locator('[data-claim="claimTransport"]');
@@ -64,7 +81,7 @@ try {
     title,
     generatedPdfBytes: pdfSize,
     generatedPdfPages: generatedPdf.getPageCount(),
-    screenshots: ["01-complete-form.png", "02-pdf-preview.png", "03-mobile.png"],
+    screenshots: ["00-official-form-library.png", "01-complete-form.png", "02-pdf-preview.png", "03-mobile.png"],
   }, null, 2));
 } finally {
   await browser.close();
