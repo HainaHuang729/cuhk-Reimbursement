@@ -312,74 +312,123 @@ input:focus, select:focus, textarea:focus {
 
 .library-filter select { min-height: 42px; }
 
-.official-library { display: grid; gap: 28px; }
-
-.form-library-group {
-  display: grid;
-  gap: 14px;
-}
-
-.department-group {
-  padding-top: 26px;
-  border-top: 1px solid var(--line);
-}
-
-.library-group-head {
-  display: grid;
-  grid-template-columns: minmax(220px, .72fr) minmax(280px, 1.28fr);
-  gap: 24px;
-  align-items: end;
-}
-
-.library-group-head h3 {
-  margin: 5px 0 0;
-  font-size: 18px;
-  letter-spacing: -.025em;
-}
-
-.library-group-head p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.65;
-}
+.official-library { display: grid; gap: 10px; }
 
 .library-kicker {
+  display: block;
+  margin-bottom: 3px;
   color: var(--forest);
-  font-size: 9px;
+  font-size: 8px;
   font-weight: 900;
   letter-spacing: .14em;
 }
 
-.official-form-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 11px;
-}
-
-.official-form-card {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  min-height: 244px;
-  padding: 16px;
+.library-accordion {
+  overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 15px;
   background: #fff;
 }
 
-.form-card-topline {
+.library-accordion summary {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) auto 18px;
+  gap: 12px;
+  align-items: center;
+  min-height: 76px;
+  padding: 13px 15px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.library-accordion summary::-webkit-details-marker { display: none; }
+.library-accordion summary:hover { background: #fafbf7; }
+
+.accordion-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  color: var(--forest);
+  background: var(--soft);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .05em;
+}
+
+.library-accordion summary strong {
+  display: block;
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.accordion-note {
+  display: block;
+  margin-top: 3px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.45;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.accordion-count {
+  min-width: 42px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+  text-align: right;
+}
+
+.accordion-chevron {
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid #718079;
+  border-bottom: 2px solid #718079;
+  transform: rotate(45deg) translate(-2px, -2px);
+  transition: transform .18s ease;
+}
+
+.library-accordion[open] .accordion-chevron { transform: rotate(225deg) translate(-1px, -1px); }
+
+.accordion-body {
+  border-top: 1px solid var(--line);
+  padding: 0 15px;
+}
+
+.official-form-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+  padding: 15px 0;
+}
+
+.official-form-row + .official-form-row { border-top: 1px dashed #dfe2dd; }
+.form-row-copy { min-width: 0; }
+
+.form-row-title {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.form-row-title h4 {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.35;
+  letter-spacing: -.01em;
 }
 
 .access-badge {
   display: inline-flex;
   align-items: center;
-  min-height: 22px;
-  padding: 4px 8px;
+  min-height: 19px;
+  padding: 3px 7px;
   border-radius: 999px;
   font-size: 9px;
   font-weight: 900;
@@ -391,35 +440,31 @@ input:focus, select:focus, textarea:focus {
 .access-badge.issued { color: #8f3b32; background: #f9e7e3; }
 .access-badge.conditional { color: #785719; background: #fbf0cb; }
 
-.form-version {
-  color: #7a8580;
-  font-size: 9px;
-  font-weight: 750;
-}
-
-.official-form-card h4 {
-  margin: 15px 0 4px;
-  font-size: 15px;
-  line-height: 1.35;
-  letter-spacing: -.015em;
-}
-
-.form-source {
+.form-row-meta {
+  display: flex;
+  gap: 9px;
+  margin-top: 5px;
   color: var(--forest);
   font-size: 9px;
   font-weight: 850;
   line-height: 1.4;
 }
 
-.official-form-card p {
-  margin: 12px 0 16px;
+.form-row-meta span + span {
+  color: #7a8580;
+  font-weight: 700;
+}
+
+.form-row-meta span + span::before { content: "·"; margin-right: 9px; }
+
+.official-form-row p {
+  margin: 6px 0 0;
   color: var(--muted);
-  font-size: 11px;
-  line-height: 1.65;
+  font-size: 10px;
+  line-height: 1.55;
 }
 
 .form-actions {
-  margin-top: auto;
   display: flex;
   gap: 7px;
   flex-wrap: wrap;
@@ -446,18 +491,12 @@ input:focus, select:focus, textarea:focus {
 .form-action.upload { border-color: #c4d56a; color: var(--forest-deep); background: var(--lime); }
 
 .library-disclaimer {
-  display: grid;
-  grid-template-columns: 230px minmax(0, 1fr);
-  gap: 22px;
-  padding: 15px 17px;
-  border-radius: 13px;
+  margin: 2px 2px 0;
+  padding: 8px 10px;
   color: #53605a;
-  background: #eef2eb;
-  font-size: 10px;
-  line-height: 1.65;
+  font-size: 9px;
+  line-height: 1.55;
 }
-
-.library-disclaimer strong { color: var(--ink); }
 
 .materials-list { display: grid; gap: 12px; }
 
@@ -782,11 +821,15 @@ input:focus, select:focus, textarea:focus {
   .privacy-pill { font-size: 0; padding: 10px; }
   .hero { padding-top: 42px; }
   h1 { font-size: 45px; }
-  .form-grid, .check-grid, .official-form-grid, .library-group-head, .library-disclaimer { grid-template-columns: 1fr; }
+  .form-grid, .check-grid { grid-template-columns: 1fr; }
   .panel-head, .panel-body { padding-left: 18px; padding-right: 18px; }
   .forms-panel-head { align-items: stretch; flex-direction: column; }
   .library-filter { width: 100%; }
-  .official-form-card { min-height: 0; }
+  .library-accordion summary { grid-template-columns: 36px minmax(0, 1fr) 16px; padding: 12px; }
+  .accordion-count { display: none; }
+  .accordion-note { white-space: normal; }
+  .accordion-body { padding: 0 12px; }
+  .official-form-row { grid-template-columns: 1fr; gap: 10px; padding: 13px 0; }
   .material-main { grid-template-columns: 36px minmax(0, 1fr); }
   .material-main .upload-button { grid-column: 2; justify-self: start; }
   .file-list, .report-composer { margin-left: 66px; }

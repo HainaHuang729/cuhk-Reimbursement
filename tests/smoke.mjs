@@ -32,9 +32,17 @@ try {
   if (await statsReimbursementLink.count() !== 1) throw new Error("Statistics reimbursement form is missing");
   if (!(await page.getByText("2026 年 6 月", { exact: true }).count())) throw new Error("Statistics form version is missing");
 
+  const universityForms = page.locator("#university-forms");
+  if ((await universityForms.getAttribute("open")) !== null) throw new Error("University forms should start collapsed");
+  await universityForms.locator("summary").click();
+  if ((await universityForms.getAttribute("open")) === null) throw new Error("University forms did not expand");
+  await universityForms.locator("summary").click();
+  if ((await universityForms.getAttribute("open")) !== null) throw new Error("University forms did not collapse again");
+
   await page.addStyleTag({ content: ".topbar { position: absolute !important; }" });
   await page.locator("#forms-panel").screenshot({ path: path.join(outputDir, "00-official-form-library.png") });
   await page.locator("#form-department").selectOption("physics");
+  if (await page.locator("#department-forms").count() !== 1) throw new Error("Department accordion is missing");
   if (!(await page.getByText("Appendix I · Request Form for Reimbursement", { exact: true }).count())) {
     throw new Error("Physics reimbursement form entry did not appear");
   }

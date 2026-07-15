@@ -301,7 +301,7 @@ const defaultProfile = {
   claimTransport: true,
   claimTraining: false,
   claimOther: false,
-  formDepartment: "all",
+  formDepartment: "statistics",
 };
 
 const state = {
@@ -377,7 +377,6 @@ app.innerHTML = `
             <div class="library-filter">
               <label for="form-department">院系表格</label>
               <select id="form-department">
-                <option value="all">显示全部院系</option>
                 <option value="statistics">统计学系</option>
                 <option value="physics">物理系</option>
                 <option value="history">历史系</option>
@@ -552,27 +551,27 @@ function textField(key, label, value, placeholder, required = false, full = fals
 }
 
 function renderOfficialForms() {
-  const departmentKeys = state.profile.formDepartment === "all"
-    ? ["statistics", "physics", "history"]
-    : [state.profile.formDepartment];
-  document.querySelector("#form-department").value = state.profile.formDepartment;
+  const departmentKey = OFFICIAL_FORMS[state.profile.formDepartment] ? state.profile.formDepartment : "statistics";
+  const department = OFFICIAL_FORMS[departmentKey];
+  state.profile.formDepartment = departmentKey;
+  document.querySelector("#form-department").value = departmentKey;
 
   officialLibrary.innerHTML = `
-    <section class="form-library-group">
-      <div class="library-group-head">
-        <div>
-          <span class="library-kicker">UNIVERSITY-WIDE</span>
-          <h3>研究生院与财务处</h3>
-        </div>
-        <p>公开文件直接打开；需要身份验证的表格保留官方登录入口。</p>
-      </div>
-      <div class="official-form-grid">${OFFICIAL_FORMS.common.map(officialFormCard).join("")}</div>
-    </section>
-    ${departmentKeys.map((key) => departmentFormGroup(OFFICIAL_FORMS[key])).join("")}
-    <div class="library-disclaimer">
-      <strong>为什么不把所有空白表复制到本站？</strong>
-      <span>GS 申请表会在登录后提供，Part V 会按批准个案随信发出；直接保留官方入口可以避免误用旧版本。院系未列出时，请以所属 Graduate Division 的最新通知为准。</span>
-    </div>
+    ${formAccordion({
+      id: "university-forms",
+      kicker: "UNIVERSITY-WIDE",
+      title: "研究生院与财务处",
+      note: OFFICIAL_FORMS.common.length + " 项 · 申请、批准与财务入口",
+      forms: OFFICIAL_FORMS.common,
+    })}
+    ${formAccordion({
+      id: "department-forms",
+      kicker: "DEPARTMENT / DIVISION",
+      title: department.label,
+      note: `${department.forms.length} 项 · ${department.note}`,
+      forms: department.forms,
+    })}
+    <p class="library-disclaimer">GS 申请表需登录取得，Part V 随批准信发出；保留官方入口可避免误用旧版本。</p>
   `;
 
   officialLibrary.querySelectorAll("[data-upload-target]").forEach((button) => {
@@ -585,22 +584,25 @@ function renderOfficialForms() {
   });
 }
 
-function departmentFormGroup(group) {
+function formAccordion({ id, kicker, title, note, forms }) {
   return `
-    <section class="form-library-group department-group">
-      <div class="library-group-head">
+    <details class="library-accordion" id="${id}">
+      <summary>
+        <span class="accordion-icon">${id === "university-forms" ? "CU" : "GD"}</span>
         <div>
-          <span class="library-kicker">DEPARTMENT / DIVISION</span>
-          <h3>${escapeHtml(group.label)}</h3>
+          <span class="library-kicker">${kicker}</span>
+          <strong>${escapeHtml(title)}</strong>
+          <span class="accordion-note">${escapeHtml(note)}</span>
         </div>
-        <p>${escapeHtml(group.note)}</p>
-      </div>
-      <div class="official-form-grid">${group.forms.map(officialFormCard).join("")}</div>
-    </section>
+        <span class="accordion-count">${forms.length} 项</span>
+        <span class="accordion-chevron" aria-hidden="true"></span>
+      </summary>
+      <div class="accordion-body">${forms.map(officialFormRow).join("")}</div>
+    </details>
   `;
 }
 
-function officialFormCard(form) {
+function officialFormRow(form) {
   const links = (form.actions || []).map(([label, href], index) => `
     <a class="form-action ${index === 0 ? "primary" : ""}" href="${href}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)} <span aria-hidden="true">↗</span></a>
   `).join("");
@@ -609,14 +611,18 @@ function officialFormCard(form) {
     : "";
 
   return `
-    <article class="official-form-card">
-      <div class="form-card-topline">
-        <span class="access-badge ${form.tone}">${escapeHtml(form.access)}</span>
-        <span class="form-version">${escapeHtml(form.version)}</span>
+    <article class="official-form-row">
+      <div class="form-row-copy">
+        <div class="form-row-title">
+          <h4>${escapeHtml(form.title)}</h4>
+          <span class="access-badge ${form.tone}">${escapeHtml(form.access)}</span>
+        </div>
+        <div class="form-row-meta">
+          <span>${escapeHtml(form.source)}</span>
+          <span>${escapeHtml(form.version)}</span>
+        </div>
+        <p>${escapeHtml(form.description)}</p>
       </div>
-      <h4>${escapeHtml(form.title)}</h4>
-      <span class="form-source">${escapeHtml(form.source)}</span>
-      <p>${escapeHtml(form.description)}</p>
       <div class="form-actions">${links}${upload}</div>
     </article>
   `;
