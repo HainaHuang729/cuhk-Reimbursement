@@ -330,7 +330,6 @@ app.innerHTML = `
     <section class="hero">
       <div>
         <span class="eyebrow">CUHK RPg academic activities</span>
-        <h1>把零散材料，<br />装成一份 PDF。</h1>
         <p class="hero-copy">按研究生院报销逻辑收集批准信、Part V、票据、账单、登机牌和活动报告，自动查缺、排序并统一成 A4 打印文件。</p>
       </div>
       <div class="hero-note">
