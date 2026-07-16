@@ -4,6 +4,7 @@ import { mkdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
 const outputDir = path.resolve("test-output");
+const appUrl = process.env.APP_URL || "http://127.0.0.1:4173/?demo=1";
 await mkdir(outputDir, { recursive: true });
 
 const browser = await chromium.launch({
@@ -19,7 +20,7 @@ page.on("console", (message) => {
 page.on("pageerror", (error) => browserErrors.push(error.message));
 
 try {
-  await page.goto("http://127.0.0.1:4173/?demo=1", { waitUntil: "networkidle" });
+  await page.goto(appUrl, { waitUntil: "networkidle" });
   await page.waitForFunction(() => document.body.dataset.demoLoaded === "true");
 
   const title = await page.title();
@@ -80,7 +81,7 @@ try {
 
   await page.screenshot({ path: path.join(outputDir, "02-pdf-preview.png"), fullPage: false });
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("http://127.0.0.1:4173/?demo=1", { waitUntil: "networkidle" });
+  await page.goto(appUrl, { waitUntil: "networkidle" });
   await page.waitForFunction(() => document.body.dataset.demoLoaded === "true");
   await page.screenshot({ path: path.join(outputDir, "03-mobile.png"), fullPage: true });
 

@@ -2,6 +2,8 @@
 
 一个本地优先的静态网页，用于整理 CUHK 研究型研究生海外学术活动报销材料，并将 PDF、JPG、PNG、WebP 合并为统一 A4 PDF。
 
+在线使用：<https://hainahuang729.github.io/cuhk-Reimbursement/>
+
 ## 本地运行
 
 ```bash
